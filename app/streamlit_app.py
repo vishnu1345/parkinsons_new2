@@ -120,18 +120,15 @@ def main():
     ok, msg = ffmpeg_status()
     if not ok:
         st.warning(msg + " WAV and FLAC files will still work.")
-    about_sidebar(load_card())
+    # sidebar hidden — about_sidebar(load_card())
     try:
         models = get_models()
     except FileNotFoundError as e:
         st.error(str(e))
         st.stop()
 
-    c1, c2 = st.columns(2)
-    pid = c1.text_input("Participant ID (optional)", max_chars=40)
-    language = c2.radio("Language of the recording", ["hindi", "english"], horizontal=True,
-                        format_func=lambda s: {"hindi": "Hindi / हिंदी", "english": "English"}[s],
-                        help="The voice features are compared with training speakers of the same language.")
+    pid = st.text_input("Participant ID (optional)", max_chars=40)
+    language = "hindi"  # UI fixed to Hindi; core logic unchanged
 
     st.header("1 · Speech recording")
     st.markdown("- Sit in a **quiet room**; hold the phone **15–20 cm** from your mouth.\n"
