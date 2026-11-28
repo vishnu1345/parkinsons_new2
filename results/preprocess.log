@@ -1,0 +1,10 @@
+[    0.7s] ffmpeg found: /Users/vishnu./Desktop/parkinsons_new2/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0
+[    0.7s] Dataset OK: {'counts': {'english_HC': 9, 'english_PD': 13, 'hindi_HC': 9, 'hindi_PD': 13}, 'formats': [(16000, 1, 'PCM_16')], 'n_speakers': 44}
+[    2.4s] Extracting features: 293 jobs
+[   52.8s] Feature bank: 1635 windows ({'full': 186, 'matched': 351, 'matched_aug': 702, 'orig': 132, 'orig_aug': 264})
+[   52.8s] Features with missing values: {'shimmer_apq11': 0.002}
+[   52.8s] QC: {'pass': 41, 'warn': 3}
+[   52.8s] Mitigation table built
+[   53.6s] Hindi noise audit flagged: ['f0_sd_st', 'f0_range_st', 'shimmer_local', 'shimmer_apq3', 'shimmer_apq5', 'shimmer_apq11', 'hnr', 'voiced_seg_rate', 'mfcc5_sd', 'mfcc6_mean']
+[   54.1s] Wrote features/ (speakers kept: 44 of 44)
+[   54.1s] Wrote results/preprocessing_report.md — done.

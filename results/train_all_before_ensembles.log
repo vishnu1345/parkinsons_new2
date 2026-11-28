@@ -1,0 +1,31 @@
+[    0.0s] Data: 44 speakers (22 Hindi test speakers), 1635 windows; main features ['jitter_local', 'jitter_rap', 'jitter_ppq5', 'cpps', 'intensity_sd']
+[  409.9s] Recording conditions | before mitigation       BA=0.791 [0.60, 0.94] AUC=0.769 p=0.0140 (410s)
+[  817.9s] Recording conditions | after mitigation        BA=0.436 [0.23, 0.66] AUC=0.308 p=0.6603 (408s)
+[ 1288.9s] Speech | Logistic regression (L2)              BA=0.568 [0.36, 0.77] AUC=0.624 p=0.2857 (471s)
+[ 2633.6s] Speech | SVM (RBF kernel)                      BA=0.624 [0.41, 0.82] AUC=0.615 p=0.1479 (1345s)
+[ 4359.1s] Speech | Random forest (depth ≤ 3)             BA=0.679 [0.46, 0.87] AUC=0.624 p=0.1095 (1726s)
+[ 4764.9s] Speech | k-nearest neighbours                  BA=0.530 [0.32, 0.74] AUC=0.598 p=0.3866 (406s)
+[ 5110.6s] Speech | Gaussian Naive Bayes                  BA=0.679 [0.46, 0.87] AUC=0.615 p=0.0709 (346s)
+[ 5110.6s] Chosen speech model: Speech | Logistic regression (L2) (rule satisfied: False)
+[ 5112.6s] Sensitivity | without intensity_sd             BA=0.513 [0.32, 0.72] AUC=0.607 p=nan (2s)
+[ 5114.5s] Sensitivity | without cpps                     BA=0.697 [0.49, 0.88] AUC=0.632 p=nan (2s)
+[ 5116.4s] Sensitivity | + pause_ratio (task-sensitive)   BA=0.679 [0.47, 0.88] AUC=0.701 p=nan (2s)
+[ 5119.9s] Sensitivity | + MFCC (PCA 5)                   BA=0.701 [0.47, 0.89] AUC=0.718 p=nan (3s)
+[ 5122.1s] Sensitivity | all features, no noise audit     BA=0.590 [0.41, 0.79] AUC=0.786 p=nan (2s)
+[ 5124.0s] Sensitivity | healthy Hindi tested on clean audio BA=0.624 [0.41, 0.83] AUC=0.675 p=nan (2s)
+[ 5125.8s] Sensitivity | crop only (no noise matching)    BA=0.568 [0.36, 0.77] AUC=0.701 p=nan (2s)
+[ 5127.7s] Sensitivity | NO mitigation (full files)       BA=0.697 [0.49, 0.88] AUC=0.855 p=nan (2s)
+[ 5129.4s] Sensitivity | Hindi-only training (no English) BA=0.590 [0.40, 0.79] AUC=0.607 p=nan (2s)
+[ 5130.0s] Questionnaire only (total/40 ≥ 0.25)           BA=0.637 AUC=0.868
+[ 5130.6s] Late fusion 0.5·P + 0.5·Q (≥ 0.25)             BA=0.573 AUC=0.821
+[ 5656.8s] Fused | Logistic regression (L2)               BA=0.923 [0.82, 1.00] AUC=0.983 p=0.0010 (526s)
+[ 6984.7s] Fused | SVM (RBF kernel)                       BA=0.923 [0.82, 1.00] AUC=0.991 p=0.0010 (1328s)
+[ 8649.2s] Fused | Random forest (depth ≤ 3)              BA=0.774 [0.58, 0.94] AUC=0.915 p=0.0299 (1665s)
+[ 9031.5s] Fused | k-nearest neighbours                   BA=0.829 [0.68, 0.96] AUC=0.906 p=0.0050 (382s)
+[ 9365.2s] Fused | Gaussian Naive Bayes                   BA=0.812 [0.62, 0.96] AUC=0.897 p=0.0140 (334s)
+[ 9365.2s] Chosen fused model: Fused | Logistic regression (L2) (rule satisfied: True)
+[ 9367.6s] Fused sensitivity | Logistic regression (L2), English answers regenerated per fold BA=0.868 [0.72, 1.00] AUC=0.957 p=nan (2s)
+[ 9369.4s] Fused sensitivity | Logistic regression (L2), questionnaire sub-scores only BA=0.752 [0.57, 0.91] AUC=0.923 p=nan (2s)
+[ 9371.3s] Fused sensitivity | Logistic regression (L2), Hindi-only training BA=0.850 [0.68, 1.00] AUC=0.889 p=nan (2s)
+[ 9371.5s] Saved models/speech_model.joblib and models/fused_model.joblib
+[ 9372.1s] Wrote results/training_report.md — done.

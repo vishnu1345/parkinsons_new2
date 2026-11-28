@@ -1,0 +1,91 @@
+{
+  "voice_quality": [
+    "jitter_local",
+    "jitter_rap",
+    "jitter_ppq5",
+    "cpps",
+    "intensity_sd"
+  ],
+  "voice_quality_plus_task": [
+    "jitter_local",
+    "jitter_rap",
+    "jitter_ppq5",
+    "cpps",
+    "intensity_sd",
+    "pause_ratio"
+  ],
+  "voice_quality_plus_mfcc": {
+    "main": [
+      "jitter_local",
+      "jitter_rap",
+      "jitter_ppq5",
+      "cpps",
+      "intensity_sd"
+    ],
+    "mfcc": [
+      "mfcc1_mean",
+      "mfcc1_sd",
+      "mfcc2_mean",
+      "mfcc2_sd",
+      "mfcc3_mean",
+      "mfcc3_sd",
+      "mfcc4_mean",
+      "mfcc4_sd",
+      "mfcc5_mean",
+      "mfcc6_sd",
+      "mfcc7_mean",
+      "mfcc7_sd",
+      "mfcc8_mean",
+      "mfcc8_sd",
+      "mfcc9_mean",
+      "mfcc9_sd",
+      "mfcc10_mean",
+      "mfcc10_sd",
+      "mfcc11_mean",
+      "mfcc11_sd",
+      "mfcc12_mean",
+      "mfcc12_sd",
+      "mfcc13_mean",
+      "mfcc13_sd"
+    ]
+  },
+  "all_unaudited": [
+    "f0_sd_st",
+    "f0_range_st",
+    "jitter_local",
+    "jitter_rap",
+    "jitter_ppq5",
+    "shimmer_local",
+    "shimmer_apq3",
+    "shimmer_apq5",
+    "shimmer_apq11",
+    "hnr",
+    "cpps",
+    "pause_ratio",
+    "voiced_seg_rate",
+    "intensity_sd"
+  ],
+  "nuisance": [
+    "duration",
+    "noise_floor_db",
+    "mean_loudness"
+  ],
+  "noise_flagged": [
+    "f0_sd_st",
+    "f0_range_st",
+    "shimmer_local",
+    "shimmer_apq3",
+    "shimmer_apq5",
+    "shimmer_apq11",
+    "hnr",
+    "voiced_seg_rate",
+    "mfcc5_sd",
+    "mfcc6_mean"
+  ],
+  "notes": {
+    "normalisation": "z-score each feature within language, fitted on training speakers only (src/normalize.py, LanguageZScore)",
+    "evaluation": "leave-one-Hindi-speaker-out; all English speakers in every training fold",
+    "noise_matching": "Hindi HC rows: use cond in {matched, matched_aug} with donors from the training fold only; test Hindi HC = mean over training-PD donors",
+    "conditions": "orig/orig_aug for PD and English HC; matched/matched_aug for Hindi HC; full = no-mitigation comparison only"
+  }
+}
