@@ -115,8 +115,7 @@ def plot_gauge(score, t):
 
 def main():
     st.title("🎙️ Parkinson's voice & questionnaire screening")
-    st.error("**Screening aid, not a diagnosis.** Trained on 44 speakers. "
-             "Always consult a doctor about health concerns.", icon="⚠️")
+    st.error("**Screening aid, not a diagnosis.** Always consult a doctor about health concerns.", icon="⚠️")
     ok, msg = ffmpeg_status()
     if not ok:
         st.warning(msg + " WAV and FLAC files will still work.")
